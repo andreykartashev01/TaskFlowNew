@@ -1,0 +1,7 @@
+<Solution>
+  <Project Path="TaskFlowAdmin/TaskFlowAdmin.csproj" Id="1fb99172-c8a1-493b-b416-d2838fbed3d9">
+    <BuildDependency Project="TaskFlowWeb/TaskFlowWeb.csproj" />
+  </Project>
+  <Project Path="TaskFlowClient/TaskFlowClient.csproj" />
+  <Project Path="TaskFlowWeb/TaskFlowWeb.csproj" />
+</Solution>

@@ -1,0 +1,172 @@
+﻿<Window x:Class="TaskFlowAdmin.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TaskFlow — Администрирование"
+        Height="620" Width="880"
+        MinHeight="520" MinWidth="700"
+        WindowStartupLocation="CenterScreen"
+        Background="#F4F6FA"
+        FontFamily="{StaticResource AppFont}">
+    
+
+    <Window.Resources>
+        <Style TargetType="Button">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="14,8"/>
+            <Setter Property="BorderThickness" Value="0"/>
+            <Setter Property="Cursor" Value="Hand"/>
+            <Setter Property="Template">
+                <Setter.Value>
+                    <ControlTemplate TargetType="Button">
+                        <Border x:Name="bd" CornerRadius="6" Background="{TemplateBinding Background}">
+                            <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center"
+                                              Margin="{TemplateBinding Padding}"/>
+                        </Border>
+                        <ControlTemplate.Triggers>
+                            <Trigger Property="IsMouseOver" Value="True">
+                                <Setter TargetName="bd" Property="Opacity" Value="0.85"/>
+                            </Trigger>
+                        </ControlTemplate.Triggers>
+                    </ControlTemplate>
+                </Setter.Value>
+            </Setter>
+        </Style>
+
+        <Style TargetType="TextBox">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#C9D2E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+
+        <Style TargetType="PasswordBox">
+            <Setter Property="FontSize" Value="13"/>
+            <Setter Property="Padding" Value="8,6"/>
+            <Setter Property="BorderBrush" Value="#C9D2E0"/>
+            <Setter Property="BorderThickness" Value="1"/>
+            <Setter Property="Background" Value="White"/>
+        </Style>
+    </Window.Resources>
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="230"/>
+            <ColumnDefinition Width="*"/>
+        </Grid.ColumnDefinitions>
+
+        <!-- ============ Сайдбар ============ -->
+        <Border Grid.Column="0">
+            <Border.Background>
+                <LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+                    <GradientStop Color="#1B2A4A" Offset="0"/>
+                    <GradientStop Color="#2E4372" Offset="1"/>
+                </LinearGradientBrush>
+            </Border.Background>
+            <StackPanel Margin="20,24,20,20">
+
+                <TextBlock Text="TaskFlow" FontSize="26" FontWeight="Bold" Foreground="White"/>
+                <TextBlock Text="панель администратора" FontSize="12" Foreground="#9FB3D9" Margin="0,2,0,28"/>
+
+                <TextBlock Text="СЕРВЕР" Foreground="#9FB3D9" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock x:Name="ServerText" Foreground="White" FontSize="12"
+                           Margin="0,4,0,20" TextTrimming="CharacterEllipsis"/>
+
+                <TextBlock Text="ПОЛЬЗОВАТЕЛИ" Foreground="#9FB3D9" FontSize="11" FontWeight="SemiBold"/>
+                <TextBlock x:Name="UsersCountText" Foreground="White" FontSize="20" FontWeight="Bold" Margin="0,4,0,24"/>
+
+                <Button Content="Обновить список" Background="#3D5A98" Foreground="White"
+                        HorizontalAlignment="Stretch" Margin="0,0,0,10"
+                        Click="RefreshButton_Click"/>
+
+                <Button Content="Добавить пользователя" Background="#2FA36B" Foreground="White"
+                        HorizontalAlignment="Stretch" Margin="0,0,0,10"
+                        Click="AddUserButton_Click"/>
+
+                <Button Content="Переименовать" Background="#4A5B7C" Foreground="White"
+                        HorizontalAlignment="Stretch" Margin="0,0,0,10"
+                        Click="RenameUserButton_Click"/>
+
+                <Button Content="Сменить пароль" Background="#4A5B7C" Foreground="White"
+                        HorizontalAlignment="Stretch" Margin="0,0,0,10"
+                        Click="ChangePasswordButton_Click"/>
+
+                <Button Content="Удалить" Background="#C4485A" Foreground="White"
+                        HorizontalAlignment="Stretch" Click="DeleteButton_Click"/>
+
+                <Border HorizontalAlignment="Stretch" Margin="0,24,0,0" Padding="10"
+                        Background="#26FFFFFF" CornerRadius="6">
+                    <TextBlock Text="Совет: смена пароля и переименование работают с пользователем, выделенным в списке."
+                               Foreground="#C8D6EE" FontSize="11" TextWrapping="Wrap"/>
+                </Border>
+            </StackPanel>
+        </Border>
+
+        <!-- ============ Основная часть ============ -->
+        <Grid Grid.Column="1" Margin="24,24,24,16">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+            </Grid.RowDefinitions>
+
+            <TextBlock Text="Пользователи системы" FontSize="18" FontWeight="SemiBold"
+                       Foreground="#1B2A4A" Margin="0,0,0,12"/>
+
+            <Border Grid.Row="1" CornerRadius="10" Background="White"
+                    BorderBrush="#E1E6EF" BorderThickness="1">
+                <ListBox x:Name="UsersList" BorderThickness="0" Padding="6"
+                         FontSize="14" Background="Transparent"
+                         HorizontalContentAlignment="Stretch">
+                    <ListBox.ItemContainerStyle>
+                        <Style TargetType="ListBoxItem">
+                            <Setter Property="Padding" Value="10,8"/>
+                            <Setter Property="Margin" Value="2"/>
+                            <Setter Property="Template">
+                                <Setter.Value>
+                                    <ControlTemplate TargetType="ListBoxItem">
+                                        <Border x:Name="bd" CornerRadius="6" Background="Transparent"
+                                                Padding="{TemplateBinding Padding}">
+                                            <ContentPresenter/>
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#EEF2FA"/>
+                                            </Trigger>
+                                            <Trigger Property="IsSelected" Value="True">
+                                                <Setter TargetName="bd" Property="Background" Value="#2E4372"/>
+                                                <Setter Property="Foreground" Value="White"/>
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Setter.Value>
+                            </Setter>
+                        </Style>
+                    </ListBox.ItemContainerStyle>
+                </ListBox>
+            </Border>
+
+            <Grid Grid.Row="2" Margin="0,14,0,0">
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="*" MaxWidth="260"/>
+                    <ColumnDefinition Width="Auto"/>
+                </Grid.ColumnDefinitions>
+
+                <StackPanel>
+                    <TextBlock Text="Новый логин" FontSize="12" Foreground="#5A6B87" Margin="0,0,0,4"/>
+                    <TextBox x:Name="NewLoginBox"/>
+                </StackPanel>
+                <StackPanel Grid.Column="1" Margin="12,0,0,0">
+                    <TextBlock Text="Пароль" FontSize="12" Foreground="#5A6B87" Margin="0,0,0,4"/>
+                    <PasswordBox x:Name="NewPasswordBox" Width="180"/>
+                </StackPanel>
+            </Grid>
+
+            <Border Grid.Row="3" Margin="0,12,0,0" Padding="10,8" CornerRadius="6"
+                    Background="#EEF3FC" BorderBrush="#D6E2F5" BorderThickness="1">
+                <TextBlock x:Name="StatusText" Text="Готово" FontSize="12" Foreground="#3D5A98"/>
+            </Border>
+        </Grid>
+    </Grid>
+</Window>

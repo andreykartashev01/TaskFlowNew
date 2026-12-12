@@ -1,0 +1,15 @@
+[
+  {
+    "Name": "FirstRelease",
+    "Projects": [
+      {
+        "Path": "TaskFlowWeb\\TaskFlowWeb.csproj",
+        "Action": "StartWithoutDebugging"
+      },
+      {
+        "Path": "TaskFlowClient\\TaskFlowClient.csproj",
+        "Action": "StartWithoutDebugging"
+      }
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+<Window x:Class="TaskFlowAdmin.PromptDialog"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ввод" Height="190" Width="420"
+        WindowStartupLocation="CenterOwner"
+        ResizeMode="NoResize"
+        Background="#F4F6FA"
+        WindowStyle="ToolWindow"
+		FontFamily="{StaticResource AppFont}">
+	
+    <Grid Margin="20">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock x:Name="LabelText" Text="" FontSize="13" Foreground="#1B2A4A"
+                   TextWrapping="Wrap" Margin="0,0,0,8"/>
+
+        <TextBox x:Name="AnswerBox" Grid.Row="1" FontSize="13" Padding="8,6"/>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" HorizontalAlignment="Right">
+            <Button Content="OK" Width="90" Margin="0,0,10,0" Background="#2E4372"
+                    Foreground="White" IsDefault="True" Click="OkButton_Click"/>
+            <Button Content="Отмена" Width="90" Background="#8A93A6" Foreground="White"
+                    IsCancel="True"/>
+        </StackPanel>
+    </Grid>
+</Window>
