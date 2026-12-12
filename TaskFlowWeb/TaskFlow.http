@@ -1,0 +1,11 @@
+@TaskFlow_HostAddress = http://localhost:5270
+
+GET {{TaskFlow_HostAddress}}/openapi/v1.json
+Accept: application/json
+
+###
+
+GET {{TaskFlow_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

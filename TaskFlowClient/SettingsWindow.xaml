@@ -1,0 +1,40 @@
+﻿<Window x:Class="TaskFlowClient.SettingsWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TaskFlow — Настройки" Height="400" Width="560"
+        WindowStartupLocation="CenterScreen" ResizeMode="NoResize"
+        Background="{StaticResource PageBrush}"
+        FontFamily="{StaticResource AppFont}">
+
+    <Grid Margin="24">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Text="Настройки" Style="{StaticResource SectionTitle}"/>
+
+        <StackPanel Grid.Row="1">
+            <TextBlock Text="Адрес сервера" Style="{StaticResource FieldLabel}"/>
+            <TextBox x:Name="ServerUrlBox"/>
+
+            <Button Content="Сохранить" Background="{StaticResource AccentBrush}"
+                    Foreground="White" Width="140" HorizontalAlignment="Left"
+                    Margin="0,14,0,0" Click="SaveButton_Click"/>
+
+            <Separator Margin="0,20,0,20"/>
+
+            <TextBlock Text="Администрирование" Style="{StaticResource FieldLabel}"/>
+            <Button Content="Запустить административную консоль…"
+                    Background="{StaticResource SecondaryBrush}" Foreground="White"
+                    HorizontalAlignment="Left" Click="RunAdminButton_Click"/>
+        </StackPanel>
+
+        <Border Grid.Row="2" Padding="10,8" CornerRadius="6"
+                Background="#EEF3FC" BorderBrush="#D6E2F5" BorderThickness="1">
+            <TextBlock x:Name="StatusText" Text="Готово" FontSize="12"
+                       Foreground="{StaticResource PrimaryBrush}"/>
+        </Border>
+    </Grid>
+</Window>

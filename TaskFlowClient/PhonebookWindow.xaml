@@ -1,0 +1,95 @@
+<Window x:Class="TaskFlowClient.PhonebookWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="TaskFlow — Телефонная книга" Height="560" Width="760"
+        WindowStartupLocation="CenterScreen"
+        Background="{StaticResource PageBrush}"
+		FontFamily="{StaticResource AppFont}">
+
+	<Grid>
+		<Grid.ColumnDefinitions>
+			<ColumnDefinition Width="230"/>
+			<ColumnDefinition Width="*"/>
+		</Grid.ColumnDefinitions>
+
+		<Border Grid.Column="0" Background="{StaticResource SidebarGradientBrush}">
+			<StackPanel Margin="20,24,20,20">
+				<TextBlock Text="Контакты" FontSize="24" FontWeight="Bold" Foreground="White"/>
+				<TextBlock Text="ваш справочник" FontSize="12" Foreground="#9FB3D9"
+                           Margin="0,2,0,28"/>
+
+				<TextBlock Text="КОНТАКТЫ" Foreground="#9FB3D9" FontSize="11" FontWeight="SemiBold"/>
+				<Button Content="Удалить выбранный" Background="{StaticResource DangerBrush}"
+                        Foreground="White" HorizontalAlignment="Stretch"
+                        Margin="0,8,0,24" Click="DeleteContactButton_Click"/>
+
+				<Button Content="← В главное окно" Background="{StaticResource HoverBrush}"
+                        Foreground="White" HorizontalAlignment="Stretch"
+                        Click="BackButton_Click"/>
+			</StackPanel>
+		</Border>
+
+		<Grid Grid.Column="1" Margin="24,24,24,16">
+			<Grid.RowDefinitions>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="*"/>
+				<RowDefinition Height="Auto"/>
+				<RowDefinition Height="Auto"/>
+			</Grid.RowDefinitions>
+
+			<TextBlock Text="Телефонная книга" Style="{StaticResource SectionTitle}"/>
+
+			<Border Grid.Row="1" CornerRadius="10" Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+				<ListBox x:Name="ContactsList" BorderThickness="0" Padding="4"
+                         Background="Transparent" HorizontalContentAlignment="Stretch">
+					<ListBox.ItemContainerStyle>
+						<Style TargetType="ListBoxItem" BasedOn="{StaticResource CardItemStyle}"/>
+					</ListBox.ItemContainerStyle>
+					<ListBox.ItemTemplate>
+						<DataTemplate>
+							<Grid>
+								<Grid.ColumnDefinitions>
+									<ColumnDefinition Width="*"/>
+									<ColumnDefinition Width="Auto"/>
+								</Grid.ColumnDefinitions>
+								<TextBlock Text="{Binding Name}" FontWeight="SemiBold" FontSize="14"/>
+								<TextBlock Grid.Column="1" Text="{Binding Phone}"
+                                           FontSize="13" Foreground="{StaticResource PrimaryBrush}"/>
+							</Grid>
+						</DataTemplate>
+					</ListBox.ItemTemplate>
+				</ListBox>
+			</Border>
+
+			<Border Grid.Row="2" Margin="0,14,0,0" Padding="12" CornerRadius="8"
+                    Background="{StaticResource CardBrush}"
+                    BorderBrush="{StaticResource CardBorderBrush}" BorderThickness="1">
+				<Grid>
+					<Grid.ColumnDefinitions>
+						<ColumnDefinition Width="*" MaxWidth="220"/>
+						<ColumnDefinition Width="*" MaxWidth="220"/>
+						<ColumnDefinition Width="Auto"/>
+					</Grid.ColumnDefinitions>
+					<StackPanel Margin="0,0,10,0">
+						<TextBlock Text="Имя" Style="{StaticResource FieldLabel}"/>
+						<TextBox x:Name="NameBox" MaxLength="100"/>
+					</StackPanel>
+					<StackPanel Grid.Column="1" Margin="0,0,10,0">
+						<TextBlock Text="Телефон" Style="{StaticResource FieldLabel}"/>
+						<TextBox x:Name="PhoneBox" MaxLength="30"/>
+					</StackPanel>
+					<Button Grid.Column="2" VerticalAlignment="Bottom"
+                            Content="Добавить" Background="{StaticResource AccentBrush}"
+                            Foreground="White" Click="AddContactButton_Click"/>
+				</Grid>
+			</Border>
+
+			<Border Grid.Row="3" Margin="0,12,0,0" Padding="10,8" CornerRadius="6"
+                    Background="#EEF3FC" BorderBrush="#D6E2F5" BorderThickness="1">
+				<TextBlock x:Name="StatusText" Text="Готово" FontSize="12"
+                           Foreground="{StaticResource PrimaryBrush}"/>
+			</Border>
+		</Grid>
+	</Grid>
+</Window>
