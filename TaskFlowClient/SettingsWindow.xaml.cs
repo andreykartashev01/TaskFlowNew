@@ -34,8 +34,11 @@ public partial class SettingsWindow : Window
     {
         try
         {
-            var adminPath = "C:\\new\\TaskFlow\\TaskFlowAdmin\\bin\\Debug\\net11.0-windows\\TaskFlowAdmin.exe";  //FindAdminPath();
+            var adminPath = ""; // var adminPath  = "C:\\new\\TaskFlow\\TaskFlowAdmin\\bin\\Debug\\net11.0-windows\\TaskFlowAdmin.exe";  //FindAdminPath();
 
+            var nearby = Path.Combine(AppContext.BaseDirectory, "Admin\\TaskFlowAdmin.exe");
+            if (File.Exists(nearby)) adminPath = nearby;
+            
             if (adminPath is null)
             {
                 MsgBox.Info("Админка", "Не найден TaskFlowAdmin.exe. Убедитесь, что проект TaskFlowAdmin собран.");
