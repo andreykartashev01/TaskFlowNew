@@ -32,7 +32,23 @@
 4. Запустить клиент и админ-панель — из Visual Studio (назначить startup-проекты)
 или по отдельности:
 
-dotnet run --project TaskFlowClient dotnet run --project TaskFlowAdmin dotnet run --project TaskFlowPBX
+dotnet run --project TaskFlowClient 
+dotnet run --project TaskFlowAdmin 
+dotnet run --project TaskFlowPBX
+
+5. Можно всё скомпилировать в 4 файла (по-проектам), в одну директорию - назовём publish. Для этого:
+Из директории TaskFlow:
+cd c:\<path>\TaskFlow
+dotnet publish TaskFlowClient -c Release -o publish
+dotnet publish TaskFlowWeb -c Release -o publish
+dotnet publish TaskFlowPBX -c Release -o publish
+dotnet publish TaskFlowAdmin -c Release -o publish
+
+Будут 4 .exe файла + базы данных в отдельных файлах - сами создаются в данной директории.
+Директорию можно копировать, переименовывать и т.д., ничего от этого не изменяется.
+
+Клиент и Админ должны быть в одной директории, чтобы Admin.exe открывался из Client.exe.
+Web.exe и Phone.exe - запуск в консоли. Главный файл Client.exe. Увидите!
 
 ## Порядок запуска
 
