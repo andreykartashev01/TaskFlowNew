@@ -3,5 +3,6 @@
     <BuildDependency Project="TaskFlowWeb/TaskFlowWeb.csproj" />
   </Project>
   <Project Path="TaskFlowClient/TaskFlowClient.csproj" />
+  <Project Path="TaskFlowPBX/TaskFlowPBX.csproj" Id="c32b7133-1d40-43ba-8902-10b20455abb7" />
   <Project Path="TaskFlowWeb/TaskFlowWeb.csproj" />
 </Solution>

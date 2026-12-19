@@ -24,10 +24,16 @@
                 <Button Content="Обновить список" Background="{StaticResource HoverBrush}"
                         Foreground="White" HorizontalAlignment="Stretch"
                         Margin="0,8,0,10" Click="RefreshButton_Click"/>
+
                 <Button Content="Добавить задачу" Background="{StaticResource AccentBrush}"
                         Foreground="White" HorizontalAlignment="Stretch"
                         Margin="0,0,0,10" Click="AddTaskButton_Click"/>
-                <Button Content="Удалить выбранную" Background="{StaticResource DangerBrush}"
+
+                <Button Content="Редактировать задачу" Background="{StaticResource DangerBrush}"
+                        Foreground="White" HorizontalAlignment="Stretch"
+                        Margin="0,0,0,10" Click="EditTask_Click"/>
+
+                <Button Content="Удалить выбранную" Background="{StaticResource MutedBrush}"
                         Foreground="White" HorizontalAlignment="Stretch"
                         Margin="0,0,0,24" Click="DeleteTaskButton_Click"/>
 
@@ -72,16 +78,51 @@
                                 <CheckBox IsChecked="{Binding IsDone, Mode=OneWay}"
                                           VerticalAlignment="Top" Margin="0,2,10,0"/>
                                 <StackPanel Grid.Column="1">
-                                    <TextBlock Text="{Binding Title}" FontWeight="SemiBold"
-                                               FontSize="14" TextTrimming="CharacterEllipsis"/>
-                                    <TextBlock Text="{Binding Description}" FontSize="12"
-                                               Foreground="{StaticResource MutedBrush}"
-                                               TextWrapping="Wrap"/>
+                                    <TextBlock x:Name="TitleText" Text="{Binding Title}"
+                                               FontWeight="SemiBold" FontSize="14"
+                                               TextTrimming="CharacterEllipsis"/>
+                                    <TextBlock x:Name="DescText" Text="{Binding Description}"
+                                               FontSize="13" TextWrapping="Wrap">
+                                        <TextBlock.Style>
+                                            <Style TargetType="TextBlock">
+                                                <Setter Property="Foreground"
+                                                        Value="{StaticResource MutedBrush}"/>
+                                                <Style.Triggers>
+                                                    <DataTrigger
+                                                        Binding="{Binding IsSelected,
+                                                        RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                        Value="True">
+                                                        <Setter Property="Foreground" Value="White"/>
+                                                    </DataTrigger>
+                                                </Style.Triggers>
+                                            </Style>
+                                        </TextBlock.Style>
+                                    </TextBlock>
                                 </StackPanel>
-                                <TextBlock Grid.Column="2" VerticalAlignment="Top"
-                                           FontSize="11" Foreground="{StaticResource MutedBrush}"
-                                           Text="{Binding DueDate, StringFormat=dd.MM.yyyy}"/>
+                                <TextBlock x:Name="DateText" Grid.Column="2"
+                                           VerticalAlignment="Top" FontSize="13"
+                                           Text="{Binding DueDate, StringFormat=dd.MM.yyyy}">
+                                    <TextBlock.Style>
+                                        <Style TargetType="TextBlock">
+                                            <Setter Property="Foreground"
+                                                    Value="{StaticResource MutedBrush}"/>
+                                            <Style.Triggers>
+                                                <DataTrigger
+                                                    Binding="{Binding IsSelected,
+                                                    RelativeSource={RelativeSource AncestorType=ListBoxItem}}"
+                                                    Value="True">
+                                                    <Setter Property="Foreground" Value="White"/>
+                                                </DataTrigger>
+                                            </Style.Triggers>
+                                        </Style>
+                                    </TextBlock.Style>
+                                </TextBlock>
                             </Grid>
+                            <DataTemplate.Triggers>
+                                <Trigger Property="ListBoxItem.IsSelected" Value="True">
+                                    <Setter TargetName="TitleText" Property="Foreground" Value="White"/>
+                                </Trigger>
+                            </DataTemplate.Triggers>
                         </DataTemplate>
                     </ListBox.ItemTemplate>
                 </ListBox>

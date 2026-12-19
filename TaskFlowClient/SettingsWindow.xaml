@@ -29,6 +29,9 @@
             <Button Content="Запустить административную консоль…"
                     Background="{StaticResource SecondaryBrush}" Foreground="White"
                     HorizontalAlignment="Left" Click="RunAdminButton_Click"/>
+            <Button Content="Журнал событий"
+                    Background="{StaticResource DangerBrush}" Foreground="White"
+                    HorizontalAlignment="Left" Margin="0,10,0,0" Click="BtnJournal_Click"/>
         </StackPanel>
 
         <Border Grid.Row="2" Padding="10,8" CornerRadius="6"

@@ -1,0 +1,8 @@
+{
+  "Admin": { "ApiUrl": "http://localhost:8081" },
+  "Web": {
+    "Port": 8081,
+    "ConnectionString": "Server=(localdb)\\mssqllocaldb;Database=TaskFlowDb;Trusted_Connection=True;MultipleActiveResultSets=true"
+  },
+  "Client": { "ApiUrl": "http://localhost:8081" }
+}

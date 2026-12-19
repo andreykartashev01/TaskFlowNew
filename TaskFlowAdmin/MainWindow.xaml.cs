@@ -3,21 +3,20 @@ using System.Collections.Generic;
 using System.Linq;
 using System.Net.Http;
 using System.Net.Http.Json;
-using System.Text.Json;
 using System.Windows;
-using System.Windows.Input;
 
 namespace TaskFlowAdmin;
 
 public partial class MainWindow : Window
 {
+    private record UserDto(string Login, string SipNumber);
+
     private readonly HttpClient http = new()
     {
         BaseAddress = new Uri(Config.ServerUrl)
     };
 
-    private List<string> logins = new();
-    private string selectedLogin = "";
+    private List<UserDto> users = new();
 
     public MainWindow()
     {
@@ -33,11 +32,11 @@ public partial class MainWindow : Window
         SetStatus("Загрузка…", false);
         try
         {
-            logins = await http.GetFromJsonAsync<List<string>>("/api/users")
-                     ?? new List<string>();
+            users = await http.GetFromJsonAsync<List<UserDto>>("/api/users")
+                    ?? new List<UserDto>();
 
-            UsersList.ItemsSource = logins.OrderBy(l => l).ToList();
-            UsersCountText.Text = logins.Count.ToString();
+            UsersList.ItemsSource = users.OrderBy(u => u.Login).ToList();
+            UsersCountText.Text = users.Count.ToString();
             SetStatus($"Сервер: {Config.ServerUrl}", false);
         }
         catch (Exception ex)
@@ -143,6 +142,33 @@ public partial class MainWindow : Window
         }
     }
 
+    // ---------- SIP-номер ----------
+
+    private async void ChangeSipButton_Click(object sender, RoutedEventArgs e)
+    {
+        var current = GetSelectedLogin();
+        if (current is null) return;
+
+        var sip = Prompt("SIP-номер", $"SIP-номер для «{current}» (пусто — снять):", "");
+        if (sip is null) return;
+
+        try
+        {
+            var response = await http.PutAsJsonAsync($"/api/users/{current}",
+                new { sipNumber = sip.Trim() });
+            response.EnsureSuccessStatusCode();
+
+            SetStatus(string.IsNullOrEmpty(sip.Trim())
+                ? $"SIP-номер пользователя «{current}» снят."
+                : $"SIP-номер «{sip.Trim()}» назначен пользователю «{current}».", false);
+            await LoadUsersAsync();
+        }
+        catch (Exception ex)
+        {
+            Warn("Не удалось назначить SIP-номер: " + ex.Message);
+        }
+    }
+
     // ---------- Удаление ----------
 
     private async void DeleteButton_Click(object sender, RoutedEventArgs e)
@@ -170,7 +196,7 @@ public partial class MainWindow : Window
 
     private string? GetSelectedLogin()
     {
-        if (UsersList.SelectedItem is string s) return s;
+        if (UsersList.SelectedItem is UserDto u) return u.Login;
         Warn("Выберите пользователя в списке.");
         return null;
     }

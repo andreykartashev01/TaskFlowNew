@@ -1,0 +1,8 @@
+{
+  "Enabled": true,
+  "RegistrarHost": "sipnet.ru",
+  "Username": "ВАШ_SIP_ЛОГИН",
+  "Password": "ВАШ_ПАРОЛЬ",
+  "ExpirySeconds": 300,
+  "TrunkNumberPatterns": [ "^7\\d{10}$", "^8\\d{10}$" ]
+}

@@ -1,9 +1,42 @@
+## Visual Studio / .NET
+.vs/
 bin/
 obj/
-publish/
+out/
+artifacts/
 *.user
-.env
-.vs/
-appsettings.Development.json
+*.suo
+*.userosscache
+*.sln.docstates
+*.pdb
+*.cache
+TestResults/
 
+## Публикация
+publish/
+PublishProfiles/
 
+## NuGet
+packages/
+*.nupkg
+packages.lock.json
+
+## Rider / VS Code (на всякий случай)
+.idea/
+*.sln.iml
+.vscode/
+
+## ОС
+Thumbs.db
+desktop.ini
+.DS_Store
+
+## Логи и временные файлы
+*.log
+*.tmp
+~$*
+
+## DB
+*.db
+*.db-shm
+*.db-wal

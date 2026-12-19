@@ -1,0 +1,29 @@
+﻿{
+  "info": {
+    "name": "TaskFlow API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get tasks",
+      "request": { "method": "GET", "url": "http://localhost:8081/api/tasks" }
+    },
+    {
+      "name": "Get task by id",
+      "request": { "method": "GET", "url": "http://localhost:8081/api/tasks/1" }
+    },
+    {
+      "name": "Create task",
+      "request": {
+        "method": "POST",
+        "header": [ { "key": "Content-Type", "value": "application/json" } ],
+        "body": { "mode": "raw", "raw": "{\n  \"title\": \"Новая задача\",\n  \"description\": \"описание\"\n}" },
+        "url": "http://localhost:8081/api/tasks"
+      }
+    },
+    {
+      "name": "Delete task",
+      "request": { "method": "DELETE", "url": "http://localhost:8081/api/tasks/1" }
+    }
+  ]
+}

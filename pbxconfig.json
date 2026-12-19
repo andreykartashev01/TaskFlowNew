@@ -1,0 +1,14 @@
+{
+  "Accounts": {
+    "101": "101",
+    "102": "102",
+    "103": "103"
+  },
+  "Trunk": {
+    "Host": "sipnet.ru",
+    "Port": 5060,
+    "Username": "ВАШ_SIP_ЛОГИН",
+    "Password": "ВАШ_ПАРОЛЬ",
+    "IncomingExtension": "101"
+  }
+}

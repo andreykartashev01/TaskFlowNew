@@ -19,16 +19,27 @@ public partial class MainWindow : Window
 
     private readonly string userLogin;
 
+    private bool reminderShown;
+
     public MainWindow(string userLogin)
     {
         InitializeComponent();
         this.userLogin = userLogin;
 
+ /*       // SIP: аккаунт и отображаемое имя = логин пользователя
+        SipSettings.Current.Login = userLogin;
+        SipSettings.Current.Password = userLogin;      // пароль SIP-аккаунта = логину (как в pbxconfig.json)
+        SipSettings.Current.DisplayName = userLogin;
+        SipSettings.Save();
+
+        SipCallService.Instance.Connect();
+*/
         if (UserNameText != null)
             UserNameText.Text = userLogin;
 
         Loaded += async (_, _) => await LoadTasksAsync();
     }
+
 
 
     // ---------- Задачи: загрузка ----------
@@ -48,12 +59,32 @@ public partial class MainWindow : Window
                 .ToList();
 
             SetStatus($"Задач: {tasks.Count}. Не выполнено: {tasks.Count(t => !t.IsDone)}.", false);
+
+            ShowReminderIfNeeded(tasks);
+
         }
         catch (Exception ex)
         {
             TasksList.ItemsSource = null;
             SetStatus("Ошибка загрузки задач: " + ex.Message, true);
         }
+    }
+
+    private void ShowReminderIfNeeded(List<TaskItemDto> tasks)
+    {
+        if (reminderShown) return;
+
+        var due = tasks
+            .Where(t => !t.IsDone && t.DueDate.HasValue)
+            .Where(t => t.DueDate!.Value.Date <= DateTime.Today)
+            .ToList();
+
+        if (due.Count == 0) return;
+
+        reminderShown = true;
+
+        var window = new ReminderWindow(due) { Owner = this };
+        window.Show();   // немодально: работа не блокируется
     }
 
     private async void RefreshButton_Click(object sender, RoutedEventArgs e) =>
@@ -94,6 +125,36 @@ public partial class MainWindow : Window
         }
     }
 
+    // ---------- Задачи: редактирование задачи ----------
+    private async void EditTask_Click(object sender, RoutedEventArgs e)
+    {
+        if (TasksList.SelectedItem is not TaskItemDto task)
+        {
+            SetStatus("Выберите задачу в списке.", true);
+            return;
+        }
+
+        var window = new EditWindow(task) { Owner = this };
+        if (window.ShowDialog() == true)
+        {
+            var updated = window.EditedTask;
+            try
+            {
+                var response = await http.PutAsJsonAsync($"/api/tasks/{task.Id}", updated);
+                response.EnsureSuccessStatusCode();
+
+                SetStatus($"Задача «{updated.Title}» обновлена.", false);
+                await LoadTasksAsync();
+            }
+            catch (Exception ex)
+            {
+                SetStatus("Не удалось обновить задачу: " + ex.Message, true);
+            }
+        }
+    }
+
+
+
     // ---------- Задачи: удаление ----------
 
     private async void DeleteTaskButton_Click(object sender, RoutedEventArgs e)
@@ -127,11 +188,11 @@ public partial class MainWindow : Window
         new PhonebookWindow(userLogin) { Owner = this }.ShowDialog();
     }
 
-    private void OpenSettingsButton_Click(object sender, RoutedEventArgs e)
+    private async void OpenSettingsButton_Click(object sender, RoutedEventArgs e)
     {
         new SettingsWindow { Owner = this }.ShowDialog();
-        _ = LoadTasksAsync();
-        ApiClient.Reload();
+        ApiClient.Reload();          // применить новые настройки
+        await LoadTasksAsync();      // перечитать задачи уже по новым настройкам
     }
 
 

@@ -36,12 +36,12 @@ public partial class SettingsWindow : Window
         {
             var adminPath = ""; // var adminPath  = "C:\\new\\TaskFlow\\TaskFlowAdmin\\bin\\Debug\\net11.0-windows\\TaskFlowAdmin.exe";  //FindAdminPath();
 
-            var nearby = Path.Combine(AppContext.BaseDirectory, "Admin\\TaskFlowAdmin.exe");
+            var nearby = Path.Combine(AppContext.BaseDirectory, "Admin.exe");
             if (File.Exists(nearby)) adminPath = nearby;
             
             if (adminPath is null)
             {
-                MsgBox.Info("Админка", "Не найден TaskFlowAdmin.exe. Убедитесь, что проект TaskFlowAdmin собран.");
+                MsgBox.Info("Админка", "Не найден Admin.exe. Убедитесь, что проект TaskFlowAdmin собран.");
                 return;
             }
 
@@ -59,26 +59,52 @@ public partial class SettingsWindow : Window
         }
     }
 
-/*    private static string? FindAdminPath()
+    private void BtnJournal_Click(object sender, RoutedEventArgs e)
     {
-        // 1. Рядом с клиентом (после публикации)
-        var nearby = Path.Combine(AppContext.BaseDirectory, "TaskFlowAdmin.exe");
-        if (File.Exists(nearby)) return nearby;
-
-        // 2. Любая сборка в bin\Debug соседнего проекта (режим разработки)
-        var solutionDir = Path.GetFullPath(Path.Combine(
-            AppContext.BaseDirectory, "..", "..", ".."));
-        var adminBin = Path.Combine(solutionDir, "TaskFlowAdmin", "bin");
-
-        if (Directory.Exists(adminBin))
+        try
         {
-            var exe = Directory.EnumerateFiles(adminBin, "TaskFlowAdmin.exe",
-                SearchOption.AllDirectories).FirstOrDefault();
-            if (exe is not null) return exe;
+            var w = new EventJournalWindow { Owner = this };
+            w.ShowDialog();
         }
+        catch (Exception excp)
+        {
+            string report = excp.GetType().Name + "\n\n" + excp.Message +
+                "\n\n" + excp.StackTrace;
 
-        return null;
-    }*/
+            // Вариант А: сразу в буфер обмена — потом просто Ctrl+V куда угодно
+            try { Clipboard.SetText(report); } catch { }
+
+            // Вариант Б: и в файл на всякий случай (лежит рядом с программой)
+            try
+            {
+                System.IO.File.WriteAllText("journal-error.txt", report);
+            }
+            catch { }
+
+            MessageBox.Show("Ошибка сохранена в journal-error.txt и буфер обмена", "Ошибка окна журнала");
+        }
+    }
+
+    /*    private static string? FindAdminPath()
+        {
+            // 1. Рядом с клиентом (после публикации)
+            var nearby = Path.Combine(AppContext.BaseDirectory, "TaskFlowAdmin.exe");
+            if (File.Exists(nearby)) return nearby;
+
+            // 2. Любая сборка в bin\Debug соседнего проекта (режим разработки)
+            var solutionDir = Path.GetFullPath(Path.Combine(
+                AppContext.BaseDirectory, "..", "..", ".."));
+            var adminBin = Path.Combine(solutionDir, "TaskFlowAdmin", "bin");
+
+            if (Directory.Exists(adminBin))
+            {
+                var exe = Directory.EnumerateFiles(adminBin, "TaskFlowAdmin.exe",
+                    SearchOption.AllDirectories).FirstOrDefault();
+                if (exe is not null) return exe;
+            }
+
+            return null;
+        }*/
     private static string? FindAdminPath()
     {
         var nearby = Path.Combine(AppContext.BaseDirectory, "TaskFlowAdmin.exe");
@@ -92,5 +118,5 @@ public partial class SettingsWindow : Window
             isError
                 ? System.Windows.Media.Color.FromRgb(0xC4, 0x48, 0x5A)
                 : System.Windows.Media.Color.FromRgb(0x3D, 0x5A, 0x98));
-    }
+    }  
 }

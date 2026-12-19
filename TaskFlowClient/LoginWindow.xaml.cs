@@ -12,6 +12,7 @@ public partial class LoginWindow : Window
     private static HttpClient http => ApiClient.Client;
 
     public string LoggedInLogin { get; private set; } = "";
+    public string LoggedInSip { get; private set; } = "";
 
     public LoginWindow()
     {
@@ -74,6 +75,9 @@ public partial class LoginWindow : Window
 
             var payload = await response.Content.ReadFromJsonAsync<JsonElement>();
             LoggedInLogin = payload.GetProperty("login").GetString() ?? login;
+            LoggedInSip = payload.TryGetProperty("sipNumber", out var sip)
+                ? sip.GetString() ?? ""
+                : "";
 
             DialogResult = true;
         }

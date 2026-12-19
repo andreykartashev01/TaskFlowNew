@@ -1,20 +1,50 @@
 # TaskFlow
 
-Менеджер задач: десктоп-клиент на WPF (.NET) и административная консоль.
+Комплекс приложений для учёта задач и телефонии: клиент, веб-API, панель администратора и SIP-телефония.
 
-## Возможности
-- Вход в приложение (LoginWindow)
-- Список контактов с добавлением и удалением
-- Админ-консоль для управления пользователями
+## Состав решения
+
+| Приложение | Проект | Исполняемый файл | Назначение |
+|---|---|---|---|
+| Клиент | TaskFlowClient | `Client.exe` | Рабочее место пользователя: задачи, телефонная книга |
+| Сервер | TaskFlowWeb | `Web.exe` | Веб-API (ASP.NET Core), база данных SQLite |
+| Телефония | TaskFlowPBX | `Phone.exe` | SIP-регистрация, журнал звонков |
+| Админ-панель | TaskFlowAdmin | `Admin.exe` | Управление пользователями, SIP-номерами, журнал событий |
+
+## Требования
+
+- Windows 10/11
+- [.NET SDK 8.0 или новее](https://dotnet.microsoft.com/download)
+- Visual Studio 2022 (или `dotnet` CLI) — для сборки
+
+## Сборка и запуск
+
+1. Клонировать репозиторий: git clone https://github.com/andreykartashev01/TaskFlowNew/TaskFlow.git
+
+2. Открыть `TaskFlow.sln` в Visual Studio и собрать решение (`Ctrl+Shift+B`),
+либо собрать из командной строки: dotnet build
+
+3. Запустить сервер: dotnet run --project TaskFlowWeb
+
+Сервер поднимется на `http://localhost:8081`. База данных `taskflow.db`
+создаётся автоматически при первом запуске.
+
+4. Запустить клиент и админ-панель — из Visual Studio (назначить startup-проекты)
+или по отдельности:
+
+dotnet run --project TaskFlowClient dotnet run --project TaskFlowAdmin dotnet run --project TaskFlowPBX
+
+## Порядок запуска
+
+1. `Web.exe` — первым: клиент и админ-панель обращаются к нему по `localhost:8081`.
+2. Затем клиент, админ-панель и телефония в любом порядке.
+
+## Решение проблем
+
+- **«Сервер недоступен» / ошибка загрузки в клиенте** — убедитесь, что TaskFlowWeb запущен и порт 8081 свободен.
+- **Порт 8081 занят** — закройте предыдущий экземпляр Web.exe или смените порт в `launchSettings.json`.
 
 ## Технологии
-- C# / WPF / .NET 8 (или какая у тебя версия)
-- ASP.NET Core Web API (TaskFlowWeb)
 
-## Как запустить
-1. Открыть `TaskFlow.sln` в Visual Studio 2022
-2. Собрать решение (Ctrl+Shift+B)
-3. Запустить TaskFlowClient
+C#, .NET, WPF, ASP.NET Core (минимальные API), Entity Framework Core + SQLite, SIP.
 
-## Сборка
-Клиент и админка собираются как отдельные exe через `dotnet publish`.

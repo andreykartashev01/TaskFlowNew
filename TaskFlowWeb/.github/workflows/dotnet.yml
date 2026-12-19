@@ -1,0 +1,29 @@
+name: Build and Test
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Забрать код
+        uses: actions/checkout@v4
+
+      - name: Установить .NET
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '11.0.x'
+
+      - name: Восстановить зависимости
+        run: dotnet restore
+
+      - name: Собрать проект
+        run: dotnet build --no-restore -c Release
+
+      - name: Прогнать тесты
+        run: dotnet test --no-build -c Release --verbosity normal
