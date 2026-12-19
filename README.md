@@ -21,6 +21,10 @@
 
 Начальные логин admin и пароль admin, после сборки.
 
+Телефония Server 127.0.0.1:5060. И в настройках MicroSIP все 101/102/103 ... 
+То есть login 101 и остальные 101. Можно поставить две версии MicroSIP с разными SIP-номерами 
+(в настройках account).
+
 1. Клонировать репозиторий: git clone https://github.com/andreykartashev01/TaskFlowNew/TaskFlow.git
 
 2. Открыть `TaskFlow.sln` в Visual Studio и собрать решение (`Ctrl+Shift+B`),
