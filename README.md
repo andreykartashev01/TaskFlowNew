@@ -19,6 +19,8 @@
 
 ## Сборка и запуск
 
+Начальные логин admin и пароль admin, после сборки.
+
 1. Клонировать репозиторий: git clone https://github.com/andreykartashev01/TaskFlowNew/TaskFlow.git
 
 2. Открыть `TaskFlow.sln` в Visual Studio и собрать решение (`Ctrl+Shift+B`),
